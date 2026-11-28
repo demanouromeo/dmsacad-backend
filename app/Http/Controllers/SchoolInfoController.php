@@ -16,6 +16,7 @@ class SchoolInfoController extends Controller
         $schools = array(
             //"CES_DE_DABAYE", 
             //"CES_DE_KILWO",
+            "CES_DE_GUIRVIZA",
             "CES_DE_LDIRI",
             "CES_DE_MOUROUM",
             "CES_DE_SEDEK",

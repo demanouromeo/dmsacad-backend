@@ -99,6 +99,24 @@ return [
                 PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],
         ],
+
+
+        'CES_DE_GUIRVIZA' => [
+            'driver' => 'mysql', 
+            'host' => env('CES_GUIRVIZA_DB_HOST', 'localhost'), 
+            'database' => env('CES_GUIRVIZA_DB_DATABASE', 'u732363477_CES_GUIRVIZA'),
+            'username' => env('CES_GUIRVIZA_DB_USERNAME', 'u732363477_CES_GUIRVIZA'),
+            'password' => env('CES_GUIRVIZA_DB_PASSWORD', 'SchoolMaster1_CES_GUIRVIZA'),
+            //'username' => env('CES_GUIRVIZA_DB_USERNAME', 'root'),
+            //'password' => env('CES_GUIRVIZA_DB_PASSWORD', ''), 
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
         
         'CES_DE_LDIRI' => [
             'driver' => 'mysql', 

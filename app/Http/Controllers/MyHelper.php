@@ -164,6 +164,17 @@ class MyHelper extends Controller
 	                            AND subject_classe.section_id = $section_id)
 	                            AND subject_classe_staff.staff_id = $staff_id");
 
+            //------ CLEAR THE STAFF FROM THE ALREADY-GENERATED TIMETABLE (classe_period) of this
+            //       section+year, so no period keeps pointing at a staff removed from it
+            DB::update("UPDATE classe_period
+                    SET staff_id = NULL
+                    WHERE classe_period.sy_id = $sy_id
+                        AND classe_period.staff_id = $staff_id
+                        AND classe_period.classe_id IN (
+                            SELECT classe_year.classe_id FROM classe_year
+                            WHERE classe_year.sy_id = $sy_id AND classe_year.section_id = $section_id
+                        )");
+
             //------ DELETE REFERENCES FROM STAFF_YEAR
             $task6 = DB::select("DELETE FROM staff_year 
                     WHERE staff_year.staff_id = $staff_id
@@ -185,6 +196,8 @@ class MyHelper extends Controller
             if ($count == 0) {
                 //No refrences left ---> Delete PERMANETELY
                 try {
+                    //The staff is about to disappear for good: no classe_period of any year may keep it
+                    DB::update("UPDATE classe_period SET staff_id = NULL WHERE staff_id = $staff_id");
                     $staff = Staff::find($staff_id);
                     $acc_id_tmp = 0;
                     if (!is_null($staff)) {
