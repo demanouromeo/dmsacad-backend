@@ -736,8 +736,49 @@ class StaffController extends Controller
         config(["database.default" => $connection]);
         $sy_id = MyHelper::getSchoolYearID($year);
 
+        //A staff leaving the SG (1) or Censeur (2) function while holding that role on classes of this
+        //year: nothing is updated until the user confirms (clear_sg / clear_vp = 1), after which those
+        //classes get sg_id / vp_id = NULL.
+        $roles = [
+            1 => ['column' => 'sg_id', 'flag' => 'clear_sg', 'code' => 'STAFF_IS_SG'],
+            2 => ['column' => 'vp_id', 'flag' => 'clear_vp', 'code' => 'STAFF_IS_CENSEUR'],
+        ];
+        $toClear = []; //staff_id => classe_year column to empty
+        foreach ($roles as $roleFunction => $role) {
+            $names = [];
+            $classes = [];
+            foreach ($stList as $st) {
+                $old = Staff::find($st["staff_id"]);
+                if (is_null($old) || (int) $old->function !== $roleFunction || (int) $st["function"] === $roleFunction) {
+                    continue;
+                }
+                $rows = DB::select(
+                    "SELECT c.classe_name FROM classe_year cy, classe c
+                     WHERE cy.classe_id = c.classe_id AND cy.sy_id = ? AND cy.{$role['column']} = ?
+                     ORDER BY c.level, c.classe_name",
+                    [$sy_id, $old->staff_id]
+                );
+                if (count($rows) > 0) {
+                    $toClear[(int) $old->staff_id] = $role['column'];
+                    $names[] = trim($old->name . " " . $old->surname);
+                    foreach ($rows as $row) {
+                        $classes[] = $row->classe_name;
+                    }
+                }
+            }
+            if (count($classes) > 0 && $request->input($role['flag']) != "1") {
+                return response()->json([
+                    'status' => false,
+                    'code' => $role['code'],
+                    'staff_name' => implode(", ", $names),
+                    'classes' => $classes,
+                    'message' => 'Staff holds a role on classes of this year: confirmation required',
+                ], 409);
+            }
+        }
+
         $errMsg = "";
-        $allAffected = 1; //interpreted as true. 0-->false  
+        $allAffected = 1; //interpreted as true. 0-->false
         foreach ($stList as $st) {
             $staff_id = $st["staff_id"];
             $name = $st["name"];
@@ -770,6 +811,13 @@ class StaffController extends Controller
                 $st2->civility = $civility;
                 $st2->function = $function;
                 $query = $st2->update(); //Mettre a jour les champs except phone1;
+                if (isset($toClear[(int) $staff_id])) {
+                    $column = $toClear[(int) $staff_id];
+                    DB::update(
+                        "UPDATE classe_year SET $column = NULL WHERE sy_id = ? AND $column = ?",
+                        [$sy_id, $staff_id]
+                    );
+                }
                 try {
                     $st2->phone1 = $phone1;
                     $tmp1 = DB::table('staff')
