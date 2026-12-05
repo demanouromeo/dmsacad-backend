@@ -792,6 +792,11 @@ class StaffController extends Controller
                     $acc->pwd = $pwd;
                 }
                 $acc->login = $login;
+                //The account type is what gives the login its role (SG, Censeur...): keep it in step with
+                //the staff function. Admin/sub-admin/parent/student accounts are never re-typed.
+                if (in_array((int) $acc->type, [2, 3, 4, 5, 8])) {
+                    $acc->type = MyHelper::getAccountType($function);
+                }
                 try {
                     $tmp2 = $acc->update();
                 } catch (\Throwable $e) {
