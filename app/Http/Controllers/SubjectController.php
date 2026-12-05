@@ -1271,9 +1271,10 @@ class SubjectController extends Controller
         $section = $request->input("section");
         $year = $request->input("year");
 
+        //The school connection must be selected BEFORE any lookup: the helpers query the current default.
+        config(["database.default" => $connection]);
         $sy_id = MyHelper::getSchoolYearID($year);
         $section_id = MyHelper::getSectionID($section);
-        config(["database.default" => $connection]);
 
         $ref = Subject::find($subject_id);
         if (is_null($ref)) {
@@ -1335,11 +1336,12 @@ class SubjectController extends Controller
         $section = $request->input("section");
         $year = $request->input("year");
 
+        //The school connection must be selected BEFORE any lookup: the helpers query the current default.
+        config(["database.default" => $connection]);
         $sy_id = MyHelper::getSchoolYearID($year);
         $section_id = MyHelper::getSectionID($section);
 
         $subList = json_decode($data, true);
-        config(["database.default" => $connection]);
 
         $msg = "";
         $allAffected = 1; //interpreted as true. 0-->false
