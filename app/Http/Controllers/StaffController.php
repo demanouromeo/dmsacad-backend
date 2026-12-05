@@ -749,7 +749,12 @@ class StaffController extends Controller
                 $surname = "";
             }
             $sexe = $st["sexe"];
-            $phone1 = $st["phone1"];
+            //No phone supplied (empty, "null" or "0") is stored as NULL, never as an empty string: phone1
+            //is unique, and only NULL can be shared by several staff.
+            $phone1 = trim((string) ($st["phone1"] ?? ""));
+            if ($phone1 === "" || $phone1 === "null" || $phone1 === "0") {
+                $phone1 = null;
+            }
             $function = $st["function"];
             $civility = $st["civility"];
 

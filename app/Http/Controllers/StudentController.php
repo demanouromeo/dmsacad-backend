@@ -2376,17 +2376,17 @@ class StudentController extends Controller
             }
 
             $red = $st["repeating"];
-            if ($red == "null") {
+            if ($red === null || $red === "null") {
                 $red = "0";
             }
 
             $handicape = $st["handicape"];
-            if ($handicape == "null") {
+            if ($handicape === null || $handicape === "null") {
                 $handicape = "0";
             }
 
             $cas_social = $st["cas_social"];
-            if ($cas_social == "null") {
+            if ($cas_social === null || $cas_social === "null") {
                 $cas_social = "0";
             }
 
@@ -2776,17 +2776,17 @@ class StudentController extends Controller
             }
 
             $red = $st["repeating"];
-            if ($red == "null") {
+            if ($red === null || $red === "null") {
                 $red = "0";
             }
 
             $handicape = $st["handicape"];
-            if ($handicape == "null") {
+            if ($handicape === null || $handicape === "null") {
                 $handicape = "0";
             }
 
             $cas_social = $st["cas_social"];
-            if ($cas_social == "null") {
+            if ($cas_social === null || $cas_social === "null") {
                 $cas_social = "0";
             }
 
