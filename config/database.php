@@ -677,6 +677,21 @@ return [
                 PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],
         ],
+
+        'LYCEE_DE_GOUZDA' => [
+            'driver' => 'mysql', 
+            'host' => env('LY_GOUZDA_DB_HOST', 'localhost'), 
+            'database' => env('LY_GOUZDA_DB_DATABASE', 'u732363477_LY_GOUZDA'),
+            'username' => env('LY_GOUZDA_DB_USERNAME', 'u732363477_LY_GOUZDA'),
+            'password' => env('LY_GOUZDA_DB_PASSWORD', 'dms_acad1_LY_GOUZDA'),  
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
         
         'LYCEE_DE_HARDE_MAROUA' => [
             'driver' => 'mysql', 
