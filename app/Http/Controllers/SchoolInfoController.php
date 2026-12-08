@@ -56,6 +56,7 @@ class SchoolInfoController extends Controller
             "LYCEE_DE_DOUALARE",
             "LYCEE_DE_GABOUA",
             "LYCEE_DE_GODOLA",
+            "LYCEE_DE_GOUZDA",
             "LYCEE_DE_GUIDER",
             "LYCEE_DE_HARDE_MAROUA",
             "LYCEE_DE_HOULA",
